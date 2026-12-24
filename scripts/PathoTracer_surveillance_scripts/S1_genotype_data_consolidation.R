@@ -1,5 +1,6 @@
 ####This script contains a step in genotyping and population assignment using the output from KASP genotyping
 ##Specifically, this merges all genotyping output from Intertek
+##Input datasets are available in https://doi.org/10.5281/zenodo.25586063
 
 
 #set directory
@@ -55,7 +56,7 @@ unique(missing$Call)
 final_rawdata <- all_data %>%
   mutate(SubjectID = ifelse(is.na(SubjectID) | SubjectID == "", "NTC", SubjectID))
 
-write_csv(final_rawdata, "Data/consolidated_Intertek_rawoutput.csv")
+write_csv(final_rawdata, "Results/consolidated_Intertek_rawoutput.csv")
 
 
 

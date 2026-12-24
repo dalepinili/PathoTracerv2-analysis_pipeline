@@ -2,6 +2,7 @@
 ##Specifically, this converts genotype into binary calls (0 = reference, 1 = alternative) for population assignment. Lineage and population markers
 ##rely on the alternative calls for the assignment of the samples into respective lineage or population.
 ##reference isolate results are included here, but are not included in the Xoo and Xoc population surveillance of the PathoTracer
+##Input datasets are available in https://doi.org/10.5281/zenodo.25586063
 
 #set directory
 setwd("PathoTracer_analysis_pipeline/")
@@ -15,22 +16,22 @@ library(stringi)
 library(openxlsx)
 
 #import expected genotype data for the 40 SNP markers
-all_markers <- read.csv("PathoTracer_markers.csv",header=T) %>% arrange(SNPID)
+all_markers <- read.csv("Data/PathoTracer_markers.csv",header=T) %>% arrange(SNPID)
 marker_list <- all_markers %>% pull(SNPID)
 
 #import reference isolates passport and adjusted genotype data
-ref_passport <- read.csv("Data/reference_strains_passport.csv",header=T)
-ref_list <- read.csv("Data/reference_strains_passport.csv",header=T) %>%
+ref_passport <- read.csv("reference_strains_passport.csv",header=T)
+ref_list <- read.csv("reference_strains_passport.csv",header=T) %>%
   pull(SubjectID)
 ref_iso <- unique(ref_passport$Isolate.name)
-geno_binary <- read.csv("Data/Markervalidation_isolate_genotype.csv",header=T)
+geno_binary <- read.csv("Results/Markervalidation_isolate_genotype.csv",header=T) #output from Mark validation script
 
 #import field-collected samples passport and adjusted genotype data
-orig_data <- read.csv("Data/consolidated_Intertek_adjoutput.csv",header=T) %>%
+orig_data <- read.csv("Results/consolidated_Intertek_adjoutput.csv",header=T) %>%
   filter(!SubjectID %in% ref_list) %>%
   filter(SNPID %in% marker_list) %>%
   filter(SubjectID != "NTC")
-sample_passport <- read.csv("Data/sample_passport.csv",header=T) %>%
+sample_passport <- read.csv("sample_passport.csv",header=T) %>%
   filter(SubjectID != "NTC") %>%
   arrange(Country,Province)
 
@@ -182,7 +183,7 @@ working_data <- popcall_summary %>%
   left_join(meta_d, by = "SubjectID") %>%
   filter(!is.na(Country))
 
-write.csv(working_data,"Data/Xoo_monitoring_data_main.csv", row.names = FALSE)
+write.csv(working_data,"Results/Xoo_monitoring_data_main.csv", row.names = FALSE)
 
 
 

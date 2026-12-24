@@ -14,7 +14,7 @@ library(reshape2)
 library(tidyr)
 
 #import the consolidate genotyping data
-genotype <- read.csv("Data/consolidated_Intertek_rawoutput.csv",header=T)
+genotype <- read.csv("Results/consolidated_Intertek_rawoutput.csv",header=T)
 
 #import the expected genotypes of the 40 SNP markers
 all_markers <- read.csv("Data/PathoTracer_markers.csv",header=T) %>%
@@ -49,4 +49,4 @@ calls <- genotype %>%
   ) %>%
   ungroup()
 
-write.csv(calls, "Data/consolidated_Intertek_adjoutput.csv", row.names = FALSE)
+write.csv(calls, "Results/consolidated_Intertek_adjoutput.csv", row.names = FALSE)

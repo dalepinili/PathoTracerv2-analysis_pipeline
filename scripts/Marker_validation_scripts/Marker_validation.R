@@ -1,5 +1,6 @@
 ####This script contains a supplementary step in genotyping and population assignment using the output from KASP genotyping
 ##Specifically, this evaluates the performance of the 40 SNP markers used in this study
+##Input datasets are available in https://doi.org/10.5281/zenodo.25586063
 
 
 #set directory
@@ -16,14 +17,14 @@ library(irr)
 library(dplyr)
 
 #import the metadata or passport data of the reference isolates that were genotyped
-passport <- read.csv("Data/reference_strains_passport.csv",header=T)
+passport <- read.csv("reference_strains_passport.csv",header=T)
 
 #import the expected genotype data of the 40 SNP markers
 all_markers <- read.csv("Data/PathoTracer_markers.csv",header=T)
 marker_list <- all_markers %>% pull(SNPID)
 
 #import the genotype data from the merged Intertek output
-genotype <- read.csv("Data/consolidated_Intertek_adjoutput.csv",header=T) %>%
+genotype <- read.csv("Results/consolidated_Intertek_adjoutput.csv",header=T) %>%
   right_join(passport %>% dplyr::select(SubjectID,Isolate.name),by="SubjectID") %>%
   right_join(all_markers %>% dplyr::select(SNPID),by="SNPID") %>%
   arrange(SNPID)
@@ -164,6 +165,6 @@ AXoo_results <- validate_markers(
 
 # combine
 final_results <- bind_rows(lineage_results,AXoo_results)
-write.csv(final_results,"Data/Marker_validation_results.csv", row.names = FALSE)
+write.csv(final_results,"Results/Marker_validation_results.csv", row.names = FALSE)
 
 
